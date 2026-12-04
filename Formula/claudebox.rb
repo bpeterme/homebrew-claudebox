@@ -1,8 +1,8 @@
 class Claudebox < Formula
   desc "Claude Code container runtime — scoped per project, runs in Docker or Apple Container"
   homepage "https://github.com/bpeterme/claudebox"
-  url "https://github.com/bpeterme/claudebox/archive/refs/tags/2026.12.03.0.tar.gz"
-  sha256 "0d7556d6b852130d2a5e214da1ed2d0a8240e708f9ae9b2b9eebd8d557ddd5ee"
+  url "https://github.com/bpeterme/claudebox/archive/refs/tags/2026.12.04.0.tar.gz"
+  sha256 "7e3f000938ab2e43f057fb9a7e5390e666ee6b8b503ab73efea2ab0577071626"
   license "MIT"
 
   head "https://github.com/bpeterme/claudebox.git", branch: "dev"
@@ -15,6 +15,8 @@ class Claudebox < Formula
     bin.install "cbox.sh" => "cbox"
     (share/"claudebox").install "dockerfile"
     (share/"claudebox").install "cbox.env.example"
+    # Copied into each container at session start, for the agent to read
+    (share/"claudebox").install "README.md", "CHANGELOG.md", "docs"
     zsh_completion.install "completions/_cbox"
   end
 
