@@ -1,8 +1,8 @@
 class Claudebox < Formula
   desc "Claude Code container runtime — scoped per project, runs in Docker or Apple Container"
   homepage "https://github.com/bpeterme/claudebox"
-  url "https://github.com/bpeterme/claudebox/archive/refs/tags/2026.12.04.5.tar.gz"
-  sha256 "cf73bca49b27bc9a995309b708dd23cb4327ef4c668aeb5d08818973e99c1fa9"
+  url "https://github.com/bpeterme/claudebox/archive/refs/tags/2026.12.06.0.tar.gz"
+  sha256 "2419d10aaa4d8bba5eb43dc6ee63bbfc9fb95acea2bc736cfad435edaeda103f"
   license "MIT"
 
   head "https://github.com/bpeterme/claudebox.git", branch: "dev"
