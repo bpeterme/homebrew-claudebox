@@ -1,8 +1,8 @@
 class Claudebox < Formula
   desc "Claude Code container runtime — scoped per project, runs in Docker or Apple Container"
   homepage "https://github.com/bpeterme/claudebox"
-  url "https://github.com/bpeterme/claudebox/archive/refs/tags/2026.12.11.0.tar.gz"
-  sha256 "4463f2b272b2d8f26a335f2631e884eb2420b41b0990e2bc4cd3462d805a33e3"
+  url "https://github.com/bpeterme/claudebox/archive/refs/tags/2026.12.11.1.tar.gz"
+  sha256 "8c5d0952516e365bbbdc96de7de1eac7e1bf88d0471f6e7e78cb8fe3586c7593"
   license "MIT"
 
   head "https://github.com/bpeterme/claudebox.git", branch: "dev"
@@ -20,6 +20,12 @@ class Claudebox < Formula
     # Copied into each container at session start, for the agent to read
     (share/"claudebox").install "README.md", "CHANGELOG.md", "docs"
     zsh_completion.install "completions/_cbox"
+    # The Mac's microphone for voice input (CBOX_AUDIO), built with Xcode's
+    # command line tools, which Homebrew already needs
+    if File.exist?("macos/cbox-mic.swift")
+      system "swiftc", "-O", "-swift-version", "5", "-o", "cbox-mic", "macos/cbox-mic.swift"
+      libexec.install "cbox-mic"
+    end
   end
 
   def caveats
